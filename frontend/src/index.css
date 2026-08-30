@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  /* === GameVerse AI Design Tokens === */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+  --color-void-950: #05050a;
+  --color-void-900: #0a0a14;
+  --color-void-800: #10101d;
+  --color-void-700: #171728;
+  --color-void-600: #1f1f36;
+  --color-void-500: #2a2a47;
+
+  --color-surface: #12121f;
+  --color-surface-raised: #181829;
+  --color-border-subtle: #24243d;
+  --color-border-strong: #34345a;
+
+  --color-neon-violet: #a855f7;
+  --color-neon-violet-bright: #c084fc;
+  --color-neon-cyan: #22d3ee;
+  --color-neon-cyan-bright: #67e8f9;
+  --color-neon-pink: #f472b6;
+  --color-neon-gold: #fbbf24;
+  --color-neon-green: #34d399;
+  --color-neon-red: #fb7185;
+
+  --color-text-primary: #f1f0ff;
+  --color-text-secondary: #a3a3c2;
+  --color-text-muted: #6b6b8f;
+
+  --shadow-glow-violet: 0 0 24px rgba(168, 85, 247, 0.35);
+  --shadow-glow-cyan: 0 0 24px rgba(34, 211, 238, 0.3);
+  --shadow-glow-gold: 0 0 24px rgba(251, 191, 36, 0.3);
+
+  --animate-pulse-glow: pulse-glow 2.4s ease-in-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(168, 85, 247, 0.15), transparent),
+              radial-gradient(ellipse 60% 50% at 100% 100%, rgba(34, 211, 238, 0.08), transparent),
+              var(--color-void-950);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-void-600);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-violet);
+}
+
+.gv-panel {
+  background: linear-gradient(180deg, rgba(24, 24, 41, 0.9), rgba(18, 18, 31, 0.9));
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+}
+
+.gv-panel-glow {
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.15), 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.gv-btn-primary {
+  background: linear-gradient(135deg, var(--color-neon-violet), #7c3aed);
+  color: white;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.4), 0 4px 16px rgba(168, 85, 247, 0.25);
+}
+.gv-btn-primary:hover {
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.6), 0 6px 24px rgba(168, 85, 247, 0.45);
+  transform: translateY(-1px);
+}
+.gv-btn-primary:active {
+  transform: translateY(0px);
+}
+.gv-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.gv-btn-secondary {
+  background: var(--color-void-700);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.gv-btn-secondary:hover {
+  border-color: var(--color-neon-cyan);
+  background: var(--color-void-600);
+}
+
+.gv-text-gradient {
+  background: linear-gradient(135deg, var(--color-neon-violet-bright), var(--color-neon-cyan-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gv-input {
+  background: var(--color-void-800);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gv-input:focus {
+  outline: none;
+  border-color: var(--color-neon-violet);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+}
+.gv-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.gv-progress-track {
+  background: var(--color-void-800);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.gv-progress-fill {
+  background: linear-gradient(90deg, var(--color-neon-violet), var(--color-neon-cyan));
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
